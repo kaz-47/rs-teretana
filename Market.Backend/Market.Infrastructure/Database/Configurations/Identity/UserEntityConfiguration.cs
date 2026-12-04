@@ -8,9 +8,9 @@ public sealed class UserEntityConfiguration : IEntityTypeConfiguration<MarketUse
 
         b.HasKey(x => x.Id);
 
-        // RegisterCommandHandler checks the email first and returns 409; this index is the last guard.
+        // The index is the last guard against two accounts with the same email.
         // Unique only among non-deleted users: a soft-deleted user keeps its row,
-        // and without the filter its email could never be registered again.
+        // and without the filter its email could never be used again.
         b.HasIndex(x => x.Email)
             .IsUnique()
             .HasFilter("[IsDeleted] = 0");

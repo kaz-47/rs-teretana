@@ -1,7 +1,7 @@
 namespace Market.Application.Modules.Auth.Commands.UpdateMe;
 
 /// <summary>
-/// Same rules for these fields as <see cref="Register.RegisterCommandValidator"/>.
+/// Rules for the profile fields. The limits come from <see cref="MarketUserEntity.Constraints"/>.
 /// </summary>
 public sealed class UpdateMeCommandValidator : AbstractValidator<UpdateMeCommand>
 {
