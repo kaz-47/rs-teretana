@@ -16,11 +16,10 @@ const routes: Routes = [
       import('./modules/auth/auth-module').then(m => m.AuthModule)
   },
   {
-    path: 'client',
-    canActivate: [myAuthGuard],
-    data: myAuthData({ requireAuth: true }),// bilo ko logiran
-    loadChildren: () =>
-      import('./modules/client/client-module').then(m => m.ClientModule)
+    // aplikaciju koriste samo uposlenici, pa početna adresa vodi u njihov dio (guard šalje na prijavu)
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'admin'
   },
   {
     path: '',

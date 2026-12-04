@@ -39,25 +39,15 @@ api-services/
 ├── auth/
 │   ├── auth-api.model.ts
 │   └── auth-api.service.ts
-├── catalog/
-│   ├── catalog-api.model.ts
-│   └── catalog-api.service.ts
 ├── currencies/
 │   ├── currencies-api.model.ts
 │   └── currencies-api.service.ts
-├── orders/
-│   ├── order-status.helper.ts
-│   ├── orders-api.models.ts
-│   └── orders-api.service.ts
 ├── product-categories/
 │   ├── product-categories-api.model.ts
 │   └── product-categories-api.service.ts
 ├── products/
 │   ├── products-api.models.ts
 │   └── products-api.service.ts
-├── promotions/
-│   ├── promotions-api.model.ts
-│   └── promotions-api.service.ts
 └── readme.md
 ```
 
@@ -65,13 +55,10 @@ Svaki folder predstavlja jedan backend kontroler:
 
 | Folder | Kontroler | Šta radi |
 |--------|-----------|----------|
-| `auth/` | `/api/auth` | prijava (`login`), obnova tokena (`refresh`), odjava (`logout`), registracija (`register`), zaboravljena i nova lozinka (`forgot-password`, `reset-password`), profil (`me`) i promjena lozinke (`change-password`) |
-| `catalog/` | `/Catalog` | javni (anonimni) podaci za početnu stranicu: kategorije, proizvodi i promocije |
+| `auth/` | `/api/auth` | prijava (`login`), obnova tokena (`refresh`), odjava (`logout`), zaboravljena i nova lozinka (`forgot-password`, `reset-password`), profil (`me`) i promjena lozinke (`change-password`) |
 | `currencies/` | `/Currencies` | valute i kursevi: lista valuta, konverzija iznosa te (Admin) lista, unos i brisanje kurseva i osvježavanje kurseva iz vanjskog izvora |
-| `orders/` | `/Orders` | narudžbe: lista, detalji, kreiranje, izmjena i promjena statusa (`order-status.helper.ts` je pomoćna klasa za statuse) |
 | `product-categories/` | `/ProductCategories` | kategorije proizvoda: CRUD te `enable` / `disable` |
 | `products/` | `/Products` | proizvodi: CRUD, provjera dostupnosti naziva te upload i brisanje slike |
-| `promotions/` | `/Promotions` | promocije (baneri na početnoj): CRUD |
 
 ---
 
@@ -256,7 +243,7 @@ Pravilo vrijedi za sve API servise:
 * **Svaki `create()`** (u `currencies/` to je `createRate()`) vraća `Observable<CreatedResponse>`, tj. `Observable<{ id: number }>`.
   Backend odgovara sa `201 Created` i tijelom `{ "id": 5 }`, a komponenta po potrebi koristi `id` (npr. za prelazak na dodavanje slike).
   Tip je zajednički i nalazi se u `core/models/created-response.ts` – ne pravi se novi tip po servisu i **ne koristi se `Observable<number>`**.
-* **Akcije bez rezultata** (`update`, `delete`, `enable`, `disable`, `changeStatus`, `deleteImage`, `logout`, ...) backend završava sa `204 No Content`, bez tijela. Servis vraća `Observable<void>`.
+* **Akcije bez rezultata** (`update`, `delete`, `enable`, `disable`, `deleteImage`, `logout`, ...) backend završava sa `204 No Content`, bez tijela. Servis vraća `Observable<void>`.
 * Sve ostalo (`list`, `getById`, `convert`, ...) vraća odgovarajući DTO sa `200 OK`.
 
 ---
