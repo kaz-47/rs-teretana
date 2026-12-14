@@ -1,0 +1,264 @@
+// ER dijagram baze - RS1 teretana
+// Otvara se na dbdiagram.io (meni Import, pa DBML) ili se iz njega pravi slika er-dijagram.png.
+// Svaka tabela ima i kolone iz BaseEntity: IsDeleted, CreatedAtUtc, ModifiedAtUtc (soft delete).
+// Na dijagramu nisu ponovljene da slika ostane čitljiva.
+
+Project rs_teretana {
+  database_type: 'SQL Server'
+  Note: 'Sve tabele imaju još IsDeleted, CreatedAtUtc i ModifiedAtUtc iz BaseEntity. Cijene su u KM (bazna valuta).'
+}
+
+// ---------- Korisnici (starter) ----------
+
+Table Users {
+  Id int [pk, increment]
+  Firstname nvarchar(100) [not null]
+  Lastname nvarchar(100) [not null]
+  Email nvarchar(200) [not null, unique]
+  PasswordHash nvarchar [not null]
+  Address nvarchar(200)
+  City nvarchar(100)
+  IsAdmin bit [not null, note: 'vlasnik']
+  IsManager bit [not null]
+  IsEmployee bit [not null, note: 'recepcioner']
+  TokenVersion int [not null]
+  IsEnabled bit [not null]
+}
+
+Table RefreshTokens {
+  Id int [pk, increment]
+  TokenHash nvarchar(200) [not null]
+  ExpiresAtUtc datetime2 [not null]
+  IsRevoked bit [not null]
+  UserId int [not null]
+  Fingerprint nvarchar
+  RevokedAtUtc datetime2
+}
+
+Table PasswordResetTokens {
+  Id int [pk, increment]
+  UserId int [not null]
+  TokenHash nvarchar(64) [not null]
+  ExpiresAtUtc datetime2 [not null]
+  UsedAtUtc datetime2
+}
+
+// ---------- Valute (starter) ----------
+
+Table Currencies {
+  Id int [pk, increment]
+  Code nchar(3) [not null, unique, note: 'BAM, EUR']
+  Name nvarchar(50) [not null]
+  Symbol nvarchar(10) [not null]
+  DecimalPlaces int [not null]
+  IsBase bit [not null, note: 'KM je bazna valuta']
+  IsEnabled bit [not null]
+}
+
+Table ExchangeRates {
+  Id int [pk, increment]
+  CurrencyId int [not null]
+  RateToBase decimal(18,6) [not null]
+  ValidFromUtc datetime2 [not null]
+  Source nvarchar(50) [not null]
+}
+
+// ---------- Šifarnici ----------
+
+Table Cities {
+  Id int [pk, increment]
+  Name nvarchar(100) [not null]
+  PostalCode nvarchar(10) [not null]
+  Note: 'Unosi se seederom (#4)'
+}
+
+Table MembershipPackages {
+  Id int [pk, increment]
+  Name nvarchar(100) [not null, unique]
+  DurationDays int [not null, note: '1 do 366']
+  Price decimal(18,2) [not null, note: 'u KM']
+  Description nvarchar(500)
+  IsEnabled bit [not null, note: 'prodan paket se deaktivira, ne briše']
+}
+
+// ---------- Članovi i članarine ----------
+
+Table Members {
+  Id int [pk, increment]
+  Firstname nvarchar(100) [not null]
+  Lastname nvarchar(100) [not null]
+  CardNumber nvarchar(20) [not null, unique, note: 'generiše sistem, ide u QR kod']
+  Phone nvarchar(30)
+  Email nvarchar(200)
+  DateOfBirth date [not null]
+  CityId int [not null]
+  Note nvarchar(500)
+}
+
+Table Memberships {
+  Id int [pk, increment]
+  MemberId int [not null]
+  MembershipPackageId int [not null]
+  StartDate date [not null]
+  EndDate date [not null, note: 'StartDate + DurationDays - 1']
+  Price decimal(18,2) [not null, note: 'cijena paketa u trenutku prodaje']
+  IsCancelled bit [not null, note: 'postavlja se pri povratu']
+}
+
+Table CheckIns {
+  Id int [pk, increment]
+  MembershipId int [not null, note: 'član se dobije preko članarine']
+  CheckInAtUtc datetime2 [not null]
+  RecordedByUserId int [not null]
+}
+
+// ---------- Uplate i povrati ----------
+
+Table Payments {
+  Id int [pk, increment]
+  MembershipId int [unique, note: 'popunjen je ili MembershipId ili SupplementSaleId']
+  SupplementSaleId int [unique]
+  CurrencyId int [not null]
+  Amount decimal(18,2) [not null, note: 'iznos u valuti naplate']
+  RateToBase decimal(18,6) [not null, note: 'primijenjeni kurs prema KM']
+  AmountInBase decimal(18,2) [not null, note: 'iznos u KM']
+  PaidAtUtc datetime2 [not null]
+  ReceivedByUserId int [not null]
+}
+
+Table Refunds {
+  Id int [pk, increment]
+  PaymentId int [not null, unique, note: 'uplata se može vratiti samo jednom']
+  CurrencyId int [not null, note: 'ista valuta kao uplata']
+  Amount decimal(18,2) [not null]
+  RateToBase decimal(18,6) [not null, note: 'kurs u trenutku povrata']
+  AmountInBase decimal(18,2) [not null]
+  Reason nvarchar(500) [not null]
+  RefundedAtUtc datetime2 [not null]
+  RefundedByUserId int [not null]
+}
+
+// ---------- Suplementi ----------
+
+Table ProductCategories {
+  Id int [pk, increment]
+  Name nvarchar(100) [not null]
+  IsEnabled bit [not null]
+  Note: 'Kategorije suplemenata (starter)'
+}
+
+Table Products {
+  Id int [pk, increment]
+  Name nvarchar(150) [not null]
+  Description nvarchar(1000)
+  Price decimal(18,2) [not null, note: 'prodajna cijena u KM']
+  StockQuantity int [not null, note: 'mijenja se samo prijemom i prodajom']
+  CategoryId int [not null]
+  IsEnabled bit [not null]
+  ImageUrl nvarchar(500)
+  SupplierId int [note: 'novo, nije obavezno']
+  PackageSize nvarchar(50) [note: 'novo, npr. 1000 g']
+  Flavor nvarchar(50) [note: 'novo']
+  MinStockQuantity int [not null, note: 'novo, upozorenje na dashboardu']
+  Note: 'Suplementi (prošireni Product iz startera)'
+}
+
+Table Suppliers {
+  Id int [pk, increment]
+  Name nvarchar(150) [not null, unique]
+  ContactPerson nvarchar(100)
+  Phone nvarchar(30)
+  Email nvarchar(200)
+  Address nvarchar(200)
+  CityId int [not null]
+  Note nvarchar(500)
+}
+
+Table GoodsReceipts {
+  Id int [pk, increment]
+  SupplierId int [not null]
+  ReceivedOn date [not null]
+  DeliveryNoteNumber nvarchar(50) [not null, note: 'broj otpremnice']
+  ReceivedByUserId int [not null]
+}
+
+Table GoodsReceiptItems {
+  Id int [pk, increment]
+  GoodsReceiptId int [not null]
+  ProductId int [not null]
+  Quantity int [not null]
+  PurchasePrice decimal(18,2) [not null, note: 'nabavna cijena po komadu']
+}
+
+Table SupplementSales {
+  Id int [pk, increment]
+  MemberId int [note: 'član nije obavezan']
+  TotalAmount decimal(18,2) [not null, note: 'u KM']
+  IsCancelled bit [not null, note: 'postavlja se pri povratu']
+}
+
+Table SupplementSaleItems {
+  Id int [pk, increment]
+  SupplementSaleId int [not null]
+  ProductId int [not null]
+  Quantity int [not null]
+  UnitPrice decimal(18,2) [not null, note: 'cijena u trenutku prodaje']
+}
+
+// ---------- Postavke i pozadinski posao ----------
+
+Table AppSettings {
+  Id int [pk, increment]
+  GymName nvarchar(100) [not null]
+  DefaultCurrencyId int [not null]
+  ExpiryWarningDays int [not null]
+  DefaultMinStockQuantity int [not null]
+  Note: 'Jedan red postavki (Settings ekran)'
+}
+
+Table BackgroundJobRuns {
+  Id int [pk, increment]
+  JobName nvarchar(100) [not null]
+  StartedAtUtc datetime2 [not null]
+  FinishedAtUtc datetime2
+  Status nvarchar(20) [not null, note: 'Running, Succeeded, Failed']
+  RemindersSent int [not null]
+  ErrorMessage nvarchar(2000)
+}
+
+// ---------- Veze ----------
+
+Ref: RefreshTokens.UserId > Users.Id
+Ref: PasswordResetTokens.UserId > Users.Id
+Ref: ExchangeRates.CurrencyId > Currencies.Id
+
+Ref: Members.CityId > Cities.Id
+Ref: Suppliers.CityId > Cities.Id
+
+Ref: Memberships.MemberId > Members.Id
+Ref: Memberships.MembershipPackageId > MembershipPackages.Id
+Ref: CheckIns.MembershipId > Memberships.Id
+Ref: CheckIns.RecordedByUserId > Users.Id
+
+Ref: Payments.MembershipId - Memberships.Id
+Ref: Payments.SupplementSaleId - SupplementSales.Id
+Ref: Payments.CurrencyId > Currencies.Id
+Ref: Payments.ReceivedByUserId > Users.Id
+
+Ref: Refunds.PaymentId - Payments.Id
+Ref: Refunds.CurrencyId > Currencies.Id
+Ref: Refunds.RefundedByUserId > Users.Id
+
+Ref: Products.CategoryId > ProductCategories.Id
+Ref: Products.SupplierId > Suppliers.Id
+
+Ref: GoodsReceipts.SupplierId > Suppliers.Id
+Ref: GoodsReceipts.ReceivedByUserId > Users.Id
+Ref: GoodsReceiptItems.GoodsReceiptId > GoodsReceipts.Id
+Ref: GoodsReceiptItems.ProductId > Products.Id
+
+Ref: SupplementSales.MemberId > Members.Id
+Ref: SupplementSaleItems.SupplementSaleId > SupplementSales.Id
+Ref: SupplementSaleItems.ProductId > Products.Id
+
+Ref: AppSettings.DefaultCurrencyId > Currencies.Id
