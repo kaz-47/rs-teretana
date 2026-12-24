@@ -9,6 +9,7 @@ import {
 } from '../../../../api-services/products/products-api.models';
 import { ProductsApiService } from '../../../../api-services/products/products-api.service';
 import { BaseListPagedComponent } from '../../../../core/components/base-classes/base-list-paged-component';
+import { AuthFacadeService } from '../../../../core/services/auth/auth-facade.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
 import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
 import { DialogButton } from '../../../shared/models/dialog-config.model';
@@ -28,6 +29,7 @@ export class ProductsComponent
   private toaster = inject(ToasterService);
   private dialogHelper = inject(DialogHelperService);
   private translate = inject(TranslateService);
+  protected auth = inject(AuthFacadeService);
 
   displayedColumns: string[] = [
     'image',
@@ -36,7 +38,8 @@ export class ProductsComponent
     'price',
     'stockQuantity',
     'isEnabled',
-    'actions'
+    // only the owner adds, edits and deletes products
+    ...(this.auth.isAdmin() ? ['actions'] : [])
   ];
 
   constructor() {

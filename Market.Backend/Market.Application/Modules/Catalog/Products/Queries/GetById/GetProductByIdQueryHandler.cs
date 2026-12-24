@@ -8,8 +8,8 @@ public class GetProductByIdQueryHandler(IAppDbContext context, IAppCurrentUser c
         var q = context.Products
             .Where(c => c.Id == request.Id);
 
-        // Same visibility rule as the product list: only the administrator sees disabled products
-        // and products in disabled categories; for everyone else they do not exist (404).
+        // Same visibility rule as the product list: only the owner sees disabled products
+        // and products in disabled categories; for the receptionist they do not exist (404).
         if (!currentUser.IsAdmin)
         {
             q = q.Where(x => x.IsEnabled && x.Category!.IsEnabled);

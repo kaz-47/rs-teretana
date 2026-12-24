@@ -18,10 +18,12 @@
           <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
 
-        <button mat-raised-button color="primary" (click)="onCreate()">
-          <mat-icon>add</mat-icon>
-          {{ 'PRODUCTS.NEW_PRODUCT' | translate }}
-        </button>
+        @if (auth.isAdmin()) {
+          <button mat-raised-button color="primary" (click)="onCreate()">
+            <mat-icon>add</mat-icon>
+            {{ 'PRODUCTS.NEW_PRODUCT' | translate }}
+          </button>
+        }
       </div>
     </div>
   </div>
