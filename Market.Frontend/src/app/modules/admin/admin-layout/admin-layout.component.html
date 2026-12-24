@@ -55,6 +55,18 @@
 
     <!-- NAVIGATION MENU -->
     <mat-nav-list>
+      <!-- MEMBERSHIPS SECTION -->
+      <div class="nav-section-title">
+        {{ 'ADMIN_PANEL.MENU.MEMBERSHIPS' | translate }}
+      </div>
+
+      <a mat-list-item routerLink="/admin/membership-packages" routerLinkActive="active">
+        <mat-icon matListItemIcon>card_membership</mat-icon>
+        <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.MEMBERSHIP_PACKAGES' | translate }}</span>
+      </a>
+
+      <mat-divider></mat-divider>
+
       <!-- CATALOG SECTION -->
       <div class="nav-section-title">
         {{ 'ADMIN_PANEL.MENU.CATALOG' | translate }}

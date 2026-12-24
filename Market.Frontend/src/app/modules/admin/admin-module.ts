@@ -9,6 +9,10 @@ import {ProductCategoriesComponent} from './catalogs/product-categories/product-
 import {
   ProductCategoryUpsertComponent
 } from './catalogs/product-categories/product-category-upsert/product-category-upsert.component';
+import { MembershipPackagesComponent } from './memberships/membership-packages/membership-packages.component';
+import {
+  MembershipPackageUpsertComponent
+} from './memberships/membership-packages/membership-package-upsert/membership-package-upsert.component';
 import {SharedModule} from '../shared/shared-module';
 import {AccountModule} from '../account/account-module';
 import { ProductImageComponent } from './catalogs/products/product-image/product-image.component';
@@ -27,6 +31,8 @@ import { AdminSettingsComponent } from './admin-settings/admin-settings.componen
     ProductImageComponent,
     ExchangeRatesComponent,
     AdminSettingsComponent,
+    MembershipPackagesComponent,
+    MembershipPackageUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,

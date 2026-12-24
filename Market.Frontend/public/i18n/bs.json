@@ -112,6 +112,8 @@
       "EMPLOYEE": "Recepcioner"
     },
     "MENU": {
+      "MEMBERSHIPS": "ČLANARINE",
+      "MEMBERSHIP_PACKAGES": "Paketi članarina",
       "CATALOG": "KATALOG",
       "CATEGORIES": "Kategorije Proizvoda",
       "PRODUCTS": "Proizvodi",
@@ -254,6 +256,56 @@
       "DELETED": "Slika je obrisana.",
       "DELETE_TITLE": "Brisanje slike",
       "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati sliku proizvoda?"
+    }
+  },
+  "MEMBERSHIP_PACKAGES": {
+    "TITLE": "Paketi članarina",
+    "STATUS_FILTER": "Status",
+    "FILTER_ALL": "Svi",
+    "FILTER_ENABLED": "Aktivni",
+    "FILTER_DISABLED": "Neaktivni",
+    "SEARCH_PLACEHOLDER": "Pretraži pakete",
+    "SEARCH_INPUT_PLACEHOLDER": "Unesite naziv paketa...",
+    "NEW_PACKAGE": "Novi paket",
+    "LOADING": "Učitavanje paketa...",
+    "NO_DATA": "Nema paketa za prikaz",
+    "TABLE": {
+      "NAME": "Naziv",
+      "DURATION": "Trajanje (dana)",
+      "PRICE": "Cijena",
+      "STATUS": "Status",
+      "ENABLED": "Aktivan",
+      "DISABLED": "Neaktivan",
+      "ACTIONS": "Akcije"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Uredi paket",
+      "DELETE_TOOLTIP": "Obriši paket"
+    },
+    "FORM": {
+      "CREATE_TITLE": "Novi paket",
+      "EDIT_TITLE": "Uredi paket",
+      "NAME": "Naziv paketa",
+      "NAME_PLACEHOLDER": "npr. Mjesečna članarina",
+      "DURATION": "Trajanje (dana)",
+      "DURATION_PLACEHOLDER": "npr. 30",
+      "PRICE": "Cijena",
+      "PRICE_PLACEHOLDER": "0.00",
+      "DESCRIPTION": "Opis",
+      "DESCRIPTION_PLACEHOLDER": "Unesite opis paketa",
+      "IS_ENABLED": "Aktivan (može se prodavati)",
+      "LOADING": "Učitavanje...",
+      "CANCEL": "Otkaži",
+      "SAVE": "Sačuvaj",
+      "UPDATE": "Ažuriraj"
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati paket \"{{name}}\"?",
+      "SUCCESS_CREATE": "Paket uspješno kreiran.",
+      "SUCCESS_UPDATE": "Paket uspješno ažuriran.",
+      "SUCCESS_DELETE": "Paket uspješno obrisan.",
+      "ERROR_LOAD": "Greška pri učitavanju paketa.",
+      "ERROR_LOAD_LIST": "Greška pri učitavanju liste paketa."
     }
   },
   "EXCHANGE_RATES": {
