@@ -20,7 +20,7 @@
 
       <mat-menu #accountMenu="matMenu">
         <div class="account-email">{{ currentUser.currentUser()?.email }}</div>
-        @if (currentUser.isAdmin()) {
+        @if (currentUser.isStaff()) {
           <a mat-menu-item routerLink="/admin">
             <mat-icon>admin_panel_settings</mat-icon>
             <span>{{ 'PUBLIC.NAV.ADMIN_PANEL' | translate }}</span>

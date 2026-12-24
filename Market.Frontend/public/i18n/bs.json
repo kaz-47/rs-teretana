@@ -107,9 +107,9 @@
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "ROLES": {
-      "ADMIN": "Administrator",
+      "ADMIN": "Vlasnik",
       "MANAGER": "Menadžer",
-      "EMPLOYEE": "Zaposlenik"
+      "EMPLOYEE": "Recepcioner"
     },
     "MENU": {
       "CATALOG": "KATALOG",

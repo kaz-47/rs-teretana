@@ -107,9 +107,9 @@
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "ROLES": {
-      "ADMIN": "Administrator",
+      "ADMIN": "Owner",
       "MANAGER": "Manager",
-      "EMPLOYEE": "Employee"
+      "EMPLOYEE": "Receptionist"
     },
     "MENU": {
       "CATALOG": "CATALOG",

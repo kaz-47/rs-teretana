@@ -52,6 +52,8 @@ export class AuthFacadeService {
   isAdmin = computed(() => this._currentUser()?.isAdmin ?? false);
   isManager = computed(() => this._currentUser()?.isManager ?? false);
   isEmployee = computed(() => this._currentUser()?.isEmployee ?? false);
+  /** owner or receptionist (same rule as the Staff policy on the backend) */
+  isStaff = computed(() => this.isAdmin() || this.isEmployee());
 
   /** Istek access tokena (ms od epohe), iz JWT "exp" claima. */
   private accessTokenExpiresAtMs: number | null = null;

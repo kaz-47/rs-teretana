@@ -9,6 +9,16 @@ import { ProductCategoriesComponent } from './catalogs/product-categories/produc
 import {MyProfileComponent} from '../account/my-profile/my-profile.component';
 import {AdminSettingsComponent} from './admin-settings/admin-settings.component';
 import {ExchangeRatesComponent} from './finance/exchange-rates/exchange-rates.component';
+import {myAuthData, myAuthGuard} from '../../core/guards/my-auth-guard';
+
+/**
+ * The whole /admin part is open to staff (see app-routing-module.ts).
+ * Routes with ...ownerOnly are additionally limited to the owner; the receptionist is sent to /admin.
+ */
+const ownerOnly = {
+  canActivate: [myAuthGuard],
+  data: myAuthData({ requireAdmin: true })
+};
 
 const routes: Routes = [
   {
@@ -23,28 +33,33 @@ const routes: Routes = [
       {
         path: 'products/add',
         component: ProductsAddComponent,
+        ...ownerOnly,
       },
       {
         path: 'products/:id/edit',
         component: ProductsEditComponent,
+        ...ownerOnly,
       },
 
       // PRODUCT CATEGORIES
       {
         path: 'product-categories',
         component: ProductCategoriesComponent,
+        ...ownerOnly,
       },
 
       // FINANCE
       {
         path: 'exchange-rates',
         component: ExchangeRatesComponent,
+        ...ownerOnly,
       },
 
       // POSTAVKE APLIKACIJE (prazna stranica – ovdje idu postavke vaše aplikacije)
       {
         path: 'settings',
         component: AdminSettingsComponent,
+        ...ownerOnly,
       },
 
       // MOJ PROFIL (deklarisan u AccountModule)
