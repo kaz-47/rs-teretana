@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Market.Domain.Entities.Catalog;
 using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Identity;
+using Market.Domain.Entities.Memberships;
 
 namespace Market.Infrastructure.Database.Seeders;
 
@@ -22,6 +23,7 @@ public static class DynamicDataSeeder
         await SeedUsersAsync(context);
         await SeedProductsAsync(context);
         await SeedExchangeRatesAsync(context);
+        await SeedMembershipPackagesAsync(context);
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)
@@ -408,5 +410,65 @@ public static class DynamicDataSeeder
         await context.SaveChangesAsync();
 
         Console.WriteLine($"✅ Dynamic seed: {rates.Count} approximate exchange rates added.");
+    }
+
+    /// <summary>
+    /// Creates demo membership packages when the table is empty. One is inactive, to show the status filter.
+    /// </summary>
+    private static async Task SeedMembershipPackagesAsync(DatabaseContext context)
+    {
+        if (await context.MembershipPackages.AnyAsync())
+            return;
+
+        context.MembershipPackages.AddRange(
+            new MembershipPackageEntity
+            {
+                Name = "Dnevna karta",
+                DurationDays = 1,
+                Price = 10.00m,
+                Description = "Važi samo na dan kupovine.",
+                IsEnabled = true,
+                CreatedAtUtc = DateTime.UtcNow
+            },
+            new MembershipPackageEntity
+            {
+                Name = "Ljetni paket",
+                DurationDays = 60,
+                Price = 80.00m,
+                Description = "Sezonska ponuda, trenutno se ne prodaje.",
+                IsEnabled = false,
+                CreatedAtUtc = DateTime.UtcNow
+            },
+            new MembershipPackageEntity
+            {
+                Name = "Mjesečna članarina",
+                DurationDays = 30,
+                Price = 50.00m,
+                Description = "Neograničen broj dolazaka 30 dana.",
+                IsEnabled = true,
+                CreatedAtUtc = DateTime.UtcNow
+            },
+            new MembershipPackageEntity
+            {
+                Name = "Tromjesečna članarina",
+                DurationDays = 90,
+                Price = 135.00m,
+                Description = "Neograničen broj dolazaka 90 dana.",
+                IsEnabled = true,
+                CreatedAtUtc = DateTime.UtcNow
+            },
+            new MembershipPackageEntity
+            {
+                Name = "Godišnja članarina",
+                DurationDays = 365,
+                Price = 480.00m,
+                Description = "Neograničen broj dolazaka 365 dana.",
+                IsEnabled = true,
+                CreatedAtUtc = DateTime.UtcNow
+            }
+        );
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("✅ Dynamic seed: membership packages added.");
     }
 }

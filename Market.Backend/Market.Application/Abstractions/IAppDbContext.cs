@@ -14,5 +14,7 @@ public interface IAppDbContext
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
 
+    DbSet<MembershipPackageEntity> MembershipPackages { get; }
+
     Task<int> SaveChangesAsync(CancellationToken ct);
 }
