@@ -55,14 +55,11 @@ Ako HTTPS certifikat ne radi, pokrenite backend s profilom `http` i u `src/envir
 
 | Email | Lozinka | Uloga |
 |---|---|---|
-| `admin@market.local` | `Admin123!` | administrator (`/admin`) |
-| `manager@market.local` | `Manager123!` | menadžer |
-| `employee@market.local` | `Employee123!` | uposlenik |
-| `nina.bijedic@email.com`, `iris.memic@email.com`, `azra.smajic@email.com` | `Customer123!` | kupci, vlasnici demo narudžbi |
-| `string` | `string` | za Swagger |
-| `test` | `test123` | za testove |
+| `admin@market.local` | `Admin123!` | vlasnik |
+| `employee@market.local` | `Employee123!` | recepcioner |
+| `employee2@market.local` | `Employee123!` | recepcioner |
 
-Administrator nakon prijave ide na `/admin`, svi ostali na `/client`. Novi kupac se može registrovati na `/auth/register` (odmah je prijavljen). Lozinka mora imati najmanje 8 znakova, bar jedno slovo i jednu cifru.
+Vlasnik i recepcioner nakon prijave idu na `/admin`, a recepcioner vidi manje stavki u meniju. Članovi nemaju nalog i nema registracije. Korisnici se upisuju samo u praznu bazu, pa za nove demo korisnike treba obrisati staru bazu `Market2026`. Lozinka mora imati najmanje 8 znakova, bar jedno slovo i jednu cifru.
 
 ## Okruženja (environments)
 

@@ -41,15 +41,15 @@ public class ProductCategoriesController(ISender sender) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
+    [Authorize(Policy = PolicyNames.Staff)]
     public async Task<GetProductCategoryByIdQueryDto> GetById(int id, CancellationToken ct)
     {
         var category = await sender.Send(new GetProductCategoryByIdQuery { Id = id }, ct);
         return category; // if NotFoundException -> 404 via middleware
     }
 
-    // Public catalog: anonymous visitors can list categories (e.g. category filter on the public page).
     [HttpGet]
-    [AllowAnonymous]
+    [Authorize(Policy = PolicyNames.Staff)]
     public async Task<PageResult<ListProductCategoriesQueryDto>> List([FromQuery] ListProductCategoriesQuery query, CancellationToken ct)
     {
         var result = await sender.Send(query, ct);

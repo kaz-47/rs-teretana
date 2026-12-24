@@ -46,23 +46,25 @@ public class ProductIntegrationTests
     }
 
     [Fact]
-    public async Task Get_Products_DisabledProduct_IsListedOnlyForAdmin()
+    public async Task Get_Products_DisabledProduct_IsListedOnlyForOwner()
     {
         // Arrange
         var admin = await _factory.GetAuthenticatedClientAsync();
-        var anonymous = _factory.CreateClient();
+        var receptionist = await _factory.GetAuthenticatedClientAsync(
+            CustomWebApplicationFactory<Program>.EmployeeEmail,
+            CustomWebApplicationFactory<Program>.EmployeePassword);
         var name = $"Disabled {Guid.NewGuid():N}";
         var id = await CreateProductAsync(admin, name, isEnabled: false);
 
         // Act
         var adminList = await admin.GetFromJsonAsync<PageResult<ListProductsQueryDto>>($"/Products?search={name}");
-        var anonymousList = await anonymous.GetFromJsonAsync<PageResult<ListProductsQueryDto>>($"/Products?search={name}");
-        var anonymousGet = await anonymous.GetAsync($"/Products/{id}");
+        var receptionistList = await receptionist.GetFromJsonAsync<PageResult<ListProductsQueryDto>>($"/Products?search={name}");
+        var receptionistGet = await receptionist.GetAsync($"/Products/{id}");
 
         // Assert
         Assert.Single(adminList!.Items);
-        Assert.Empty(anonymousList!.Items);
-        Assert.Equal(HttpStatusCode.NotFound, anonymousGet.StatusCode);
+        Assert.Empty(receptionistList!.Items);
+        Assert.Equal(HttpStatusCode.NotFound, receptionistGet.StatusCode);
     }
 
     [Fact]

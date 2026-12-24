@@ -41,20 +41,18 @@ public class ProductsController(ISender sender) : ControllerBase
         // no return -> 204 No Content
     }
 
-    // Public catalog: anonymous visitors can browse products (public "search products" page).
-    // Disabled products (and products in disabled categories) are visible only to the administrator.
+    // Disabled products (and products in disabled categories) are visible only to the owner.
     [HttpGet("{id:int}")]
-    [AllowAnonymous]
+    [Authorize(Policy = PolicyNames.Staff)]
     public async Task<GetProductByIdQueryDto> GetById(int id, CancellationToken ct)
     {
         var product = await sender.Send(new GetProductByIdQuery { Id = id }, ct);
         return product; // if NotFoundException -> 404 via middleware
     }
 
-    // Public catalog: anonymous visitors can browse products (public "search products" page).
-    // Disabled products (and products in disabled categories) are listed only for the administrator.
+    // Disabled products (and products in disabled categories) are listed only for the owner.
     [HttpGet]
-    [AllowAnonymous]
+    [Authorize(Policy = PolicyNames.Staff)]
     public async Task<PageResult<ListProductsQueryDto>> List([FromQuery] ListProductsQuery query, CancellationToken ct)
     {
         var result = await sender.Send(query, ct);

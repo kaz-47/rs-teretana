@@ -109,6 +109,13 @@ public static class DependencyInjection
             o.AddPolicy(PolicyNames.Admin, policy => policy
                 .RequireAuthenticatedUser()
                 .RequireClaim("is_admin", "true"));
+
+            // Owner OR receptionist. Two RequireClaim calls would mean "both", so the rule is one assertion.
+            o.AddPolicy(PolicyNames.Staff, policy => policy
+                .RequireAuthenticatedUser()
+                .RequireAssertion(ctx =>
+                    ctx.User.HasClaim("is_admin", "true") ||
+                    ctx.User.HasClaim("is_employee", "true")));
         });
 
         // Swagger with Bearer auth
