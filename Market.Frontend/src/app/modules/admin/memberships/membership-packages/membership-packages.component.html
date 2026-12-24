@@ -1,0 +1,151 @@
+<div class="container">
+  <!-- Header Card -->
+  <div class="header-card">
+    <div class="header-card-content">
+      <!-- Left: Title with Icon -->
+      <div class="title-section">
+        <div class="title-icon">
+          <mat-icon>card_membership</mat-icon>
+        </div>
+        <h1>{{ 'MEMBERSHIP_PACKAGES.TITLE' | translate }}</h1>
+      </div>
+
+      <!-- Right: Status Filter, Search, Button -->
+      <div class="actions-container">
+        <!-- Status Filter -->
+        <mat-form-field class="status-filter" appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'MEMBERSHIP_PACKAGES.STATUS_FILTER' | translate }}</mat-label>
+          <mat-select [(ngModel)]="request.onlyEnabled" (selectionChange)="onFilterChange()">
+            <mat-option [value]="null">{{ 'MEMBERSHIP_PACKAGES.FILTER_ALL' | translate }}</mat-option>
+            <mat-option [value]="true">{{ 'MEMBERSHIP_PACKAGES.FILTER_ENABLED' | translate }}</mat-option>
+            <mat-option [value]="false">{{ 'MEMBERSHIP_PACKAGES.FILTER_DISABLED' | translate }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Search -->
+        <mat-form-field class="search-field" appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'MEMBERSHIP_PACKAGES.SEARCH_PLACEHOLDER' | translate }}</mat-label>
+          <input
+            matInput
+            [(ngModel)]="request.search"
+            (keyup.enter)="onFilterChange()"
+            [placeholder]="'MEMBERSHIP_PACKAGES.SEARCH_INPUT_PLACEHOLDER' | translate"
+          />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <!-- New Package Button (owner only) -->
+        @if (auth.isAdmin()) {
+          <button mat-raised-button color="primary" (click)="onCreate()" class="add-button">
+            <mat-icon>add</mat-icon>
+            <span>{{ 'MEMBERSHIP_PACKAGES.NEW_PACKAGE' | translate }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <!-- Loading -->
+    <div class="loading-container">
+      <mat-spinner diameter="48" color="primary"></mat-spinner>
+      <p>{{ 'MEMBERSHIP_PACKAGES.LOADING' | translate }}</p>
+    </div>
+  } @else if (errorMessage) {
+    <!-- Error -->
+    <div class="error-container" role="alert">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+    </div>
+  } @else {
+    <!-- Table Card -->
+    <div class="table-card">
+      <table mat-table [dataSource]="items">
+        <!-- Name Column (with description below) -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>{{ 'MEMBERSHIP_PACKAGES.TABLE.NAME' | translate }}</th>
+          <td mat-cell *matCellDef="let pkg">
+            <span class="package-name">{{ pkg.name }}</span>
+            @if (pkg.description) {
+              <span class="package-description">{{ pkg.description }}</span>
+            }
+          </td>
+        </ng-container>
+
+        <!-- Duration Column -->
+        <ng-container matColumnDef="durationDays">
+          <th mat-header-cell *matHeaderCellDef>{{ 'MEMBERSHIP_PACKAGES.TABLE.DURATION' | translate }}</th>
+          <td mat-cell *matCellDef="let pkg">{{ pkg.durationDays }}</td>
+        </ng-container>
+
+        <!-- Price Column -->
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>{{ 'MEMBERSHIP_PACKAGES.TABLE.PRICE' | translate }}</th>
+          <td mat-cell *matCellDef="let pkg">
+            <span class="package-price">{{ pkg.price | number : '1.2-2' }} KM</span>
+          </td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="isEnabled">
+          <th mat-header-cell *matHeaderCellDef>{{ 'MEMBERSHIP_PACKAGES.TABLE.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let pkg">
+            <span class="status-badge" [class.enabled]="pkg.isEnabled">
+              {{
+                (pkg.isEnabled ? 'MEMBERSHIP_PACKAGES.TABLE.ENABLED' : 'MEMBERSHIP_PACKAGES.TABLE.DISABLED')
+                  | translate
+              }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column (owner only) -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'MEMBERSHIP_PACKAGES.TABLE.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let pkg">
+            <div class="action-buttons">
+              <button
+                mat-icon-button
+                color="primary"
+                (click)="onEdit(pkg)"
+                [matTooltip]="'MEMBERSHIP_PACKAGES.ACTIONS.EDIT_TOOLTIP' | translate"
+                [attr.aria-label]="'MEMBERSHIP_PACKAGES.ACTIONS.EDIT_TOOLTIP' | translate"
+                class="action-btn edit-btn"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="onDelete(pkg)"
+                [matTooltip]="'MEMBERSHIP_PACKAGES.ACTIONS.DELETE_TOOLTIP' | translate"
+                [attr.aria-label]="'MEMBERSHIP_PACKAGES.ACTIONS.DELETE_TOOLTIP' | translate"
+                class="action-btn delete-btn"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="data-row"></tr>
+
+        <!-- No Data Row -->
+        <tr class="mat-row no-data-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            <div class="no-data-content">
+              <mat-icon>inbox</mat-icon>
+              <p>{{ 'MEMBERSHIP_PACKAGES.NO_DATA' | translate }}</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Paginator -->
+      <div class="paginator-wrapper">
+        <app-fit-paginator-bar [vm]="this"></app-fit-paginator-bar>
+      </div>
+    </div>
+  }
+</div>

@@ -112,6 +112,8 @@
       "EMPLOYEE": "Receptionist"
     },
     "MENU": {
+      "MEMBERSHIPS": "MEMBERSHIPS",
+      "MEMBERSHIP_PACKAGES": "Membership packages",
       "CATALOG": "CATALOG",
       "CATEGORIES": "Product Categories",
       "PRODUCTS": "Products",
@@ -254,6 +256,56 @@
       "DELETED": "The image was deleted.",
       "DELETE_TITLE": "Delete image",
       "DELETE_MESSAGE": "Are you sure you want to delete the product image?"
+    }
+  },
+  "MEMBERSHIP_PACKAGES": {
+    "TITLE": "Membership packages",
+    "STATUS_FILTER": "Status",
+    "FILTER_ALL": "All",
+    "FILTER_ENABLED": "Active",
+    "FILTER_DISABLED": "Inactive",
+    "SEARCH_PLACEHOLDER": "Search packages",
+    "SEARCH_INPUT_PLACEHOLDER": "Enter package name...",
+    "NEW_PACKAGE": "New package",
+    "LOADING": "Loading packages...",
+    "NO_DATA": "No packages to display",
+    "TABLE": {
+      "NAME": "Name",
+      "DURATION": "Duration (days)",
+      "PRICE": "Price",
+      "STATUS": "Status",
+      "ENABLED": "Active",
+      "DISABLED": "Inactive",
+      "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "EDIT_TOOLTIP": "Edit package",
+      "DELETE_TOOLTIP": "Delete package"
+    },
+    "FORM": {
+      "CREATE_TITLE": "New package",
+      "EDIT_TITLE": "Edit package",
+      "NAME": "Package name",
+      "NAME_PLACEHOLDER": "e.g. Monthly membership",
+      "DURATION": "Duration (days)",
+      "DURATION_PLACEHOLDER": "e.g. 30",
+      "PRICE": "Price",
+      "PRICE_PLACEHOLDER": "0.00",
+      "DESCRIPTION": "Description",
+      "DESCRIPTION_PLACEHOLDER": "Enter package description",
+      "IS_ENABLED": "Active (can be sold)",
+      "LOADING": "Loading...",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "UPDATE": "Update"
+    },
+    "DIALOGS": {
+      "DELETE_MESSAGE": "Are you sure you want to delete package \"{{name}}\"?",
+      "SUCCESS_CREATE": "Package created successfully.",
+      "SUCCESS_UPDATE": "Package updated successfully.",
+      "SUCCESS_DELETE": "Package deleted successfully.",
+      "ERROR_LOAD": "Error loading the package.",
+      "ERROR_LOAD_LIST": "Error loading packages."
     }
   },
   "EXCHANGE_RATES": {

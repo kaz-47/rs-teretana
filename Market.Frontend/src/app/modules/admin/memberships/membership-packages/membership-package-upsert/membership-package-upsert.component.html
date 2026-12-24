@@ -1,0 +1,116 @@
+<h2 mat-dialog-title>
+  {{ (isEditMode ? 'MEMBERSHIP_PACKAGES.FORM.EDIT_TITLE' : 'MEMBERSHIP_PACKAGES.FORM.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  <!-- The form stays visible while saving and after an error, so the user can correct the data -->
+  @if (form) {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" id="membership-package-form">
+      <!-- Server Error Message -->
+      @if (errorMessage) {
+        <div class="error-banner" role="alert">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <!-- Name -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'MEMBERSHIP_PACKAGES.FORM.NAME' | translate }}</mat-label>
+        <input
+          matInput
+          formControlName="name"
+          [placeholder]="'MEMBERSHIP_PACKAGES.FORM.NAME_PLACEHOLDER' | translate"
+          [maxlength]="formService.nameMaxLength"
+          autocomplete="off"
+        />
+        <mat-icon matSuffix>label</mat-icon>
+        <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+      </mat-form-field>
+
+      <!-- Duration and Price Row -->
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'MEMBERSHIP_PACKAGES.FORM.DURATION' | translate }}</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="durationDays"
+            step="1"
+            [placeholder]="'MEMBERSHIP_PACKAGES.FORM.DURATION_PLACEHOLDER' | translate"
+          />
+          <mat-icon matSuffix>event</mat-icon>
+          <mat-error><app-fit-field-error [control]="form.controls.durationDays" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'MEMBERSHIP_PACKAGES.FORM.PRICE' | translate }}</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="price"
+            step="0.01"
+            [placeholder]="'MEMBERSHIP_PACKAGES.FORM.PRICE_PLACEHOLDER' | translate"
+          />
+          <span matTextSuffix>&nbsp;KM</span>
+          <mat-error><app-fit-field-error [control]="form.controls.price" /></mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Description -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'MEMBERSHIP_PACKAGES.FORM.DESCRIPTION' | translate }}</mat-label>
+        <textarea
+          matInput
+          formControlName="description"
+          [placeholder]="'MEMBERSHIP_PACKAGES.FORM.DESCRIPTION_PLACEHOLDER' | translate"
+          [maxlength]="formService.descriptionMaxLength"
+          rows="3"
+        ></textarea>
+        <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+        <mat-hint align="end">
+          {{ form.controls.description.value.length }}/{{ formService.descriptionMaxLength }}
+        </mat-hint>
+      </mat-form-field>
+
+      <!-- Is Enabled -->
+      <mat-checkbox formControlName="isEnabled" class="enabled-checkbox">
+        {{ 'MEMBERSHIP_PACKAGES.FORM.IS_ENABLED' | translate }}
+      </mat-checkbox>
+    </form>
+  }
+
+  <!-- Loading State -->
+  @if (isLoading && !form) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>{{ 'MEMBERSHIP_PACKAGES.FORM.LOADING' | translate }}</p>
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isLoading">
+    <mat-icon>close</mat-icon>
+    {{ 'MEMBERSHIP_PACKAGES.FORM.CANCEL' | translate }}
+  </button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="membership-package-form"
+    [disabled]="!form || form.invalid || isLoading"
+  >
+    @if (isLoading) {
+      <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+      <mat-icon>{{ isEditMode ? 'edit' : 'save' }}</mat-icon>
+    }
+    {{
+      isEditMode
+        ? ('MEMBERSHIP_PACKAGES.FORM.UPDATE' | translate)
+        : ('MEMBERSHIP_PACKAGES.FORM.SAVE' | translate)
+    }}
+  </button>
+</mat-dialog-actions>

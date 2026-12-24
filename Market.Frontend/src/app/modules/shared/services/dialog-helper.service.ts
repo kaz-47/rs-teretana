@@ -231,6 +231,39 @@ export class DialogHelperService {
   };
 
   /**
+   * Membership package specific dialogs
+   */
+  membershipPackage = {
+    confirmDelete: (packageName: string) => {
+      return this.confirmDelete(
+        packageName,
+        'MEMBERSHIP_PACKAGES.DIALOGS.DELETE_MESSAGE'
+      );
+    },
+
+    showCreateSuccess: () => {
+      return this.showSuccess(
+        'DIALOGS.TITLES.SUCCESS',
+        'MEMBERSHIP_PACKAGES.DIALOGS.SUCCESS_CREATE'
+      );
+    },
+
+    showUpdateSuccess: () => {
+      return this.showSuccess(
+        'DIALOGS.TITLES.SUCCESS',
+        'MEMBERSHIP_PACKAGES.DIALOGS.SUCCESS_UPDATE'
+      );
+    },
+
+    showDeleteSuccess: () => {
+      return this.showSuccess(
+        'DIALOGS.TITLES.SUCCESS',
+        'MEMBERSHIP_PACKAGES.DIALOGS.SUCCESS_DELETE'
+      );
+    }
+  };
+
+  /**
    * Product specific dialogs
    */
   product = {
