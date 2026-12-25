@@ -14,6 +14,8 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<CurrencyEntity> Currencies => Set<CurrencyEntity>();
     public DbSet<ExchangeRateEntity> ExchangeRates => Set<ExchangeRateEntity>();
 
+    public DbSet<CityEntity> Cities => Set<CityEntity>();
+
     public DbSet<MembershipPackageEntity> MembershipPackages => Set<MembershipPackageEntity>();
 
     private readonly TimeProvider _clock;

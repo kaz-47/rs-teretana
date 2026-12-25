@@ -6,6 +6,7 @@ global using MediatR;
 global using FluentValidation;
 global using Market.Application.Abstractions;
 global using Market.Domain.Entities.Catalog;
+global using Market.Domain.Entities.Locations;
 global using Market.Domain.Entities.Memberships;
 global using Market.Application.Common;
 global using Microsoft.EntityFrameworkCore;
